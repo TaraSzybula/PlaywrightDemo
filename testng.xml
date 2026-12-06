@@ -1,0 +1,10 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+
+<suite name="Framework Demo">
+    <test name="FirefoxTests" >
+        <parameter name="browser" value="webkit" />
+        <classes>
+            <class name="tests.OrderTest" />
+        </classes>
+    </test>
+</suite>
