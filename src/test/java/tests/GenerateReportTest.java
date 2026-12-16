@@ -53,7 +53,7 @@ public class GenerateReportTest extends BaseTest {
                             }
                             
                             generateReportButton.addEventListener('click', (event) => {
-                                setTimeout(updateReportGenerationStatus, 2000);
+                                setTimeout(updateReportGenerationStatus, 8000);
                             });
                         </script>
                    </body>
@@ -64,19 +64,22 @@ public class GenerateReportTest extends BaseTest {
 
         generateButton.click();
 
-        long startTimeStateQuery = System.nanoTime();
-        result.isVisible();
-        long endTimeStateQuery = System.nanoTime();
-        System.out.println("State query isVisible() took " + (endTimeStateQuery - startTimeStateQuery) + " nanoseconds");
+//        long startTimeStateQuery = System.nanoTime();
+//        result.isVisible();
+//        long endTimeStateQuery = System.nanoTime();
+//        System.out.println("State query isVisible() took " + (endTimeStateQuery - startTimeStateQuery) + " nanoseconds");
 
-        long startTimeExplicitWaiting = System.nanoTime();
-        result.waitFor(new Locator.WaitForOptions().setTimeout(1_000));
-        long endTimeExplicitWaiting = System.nanoTime();
-        System.out.println("Explicit waiting waitFor() took " + (endTimeExplicitWaiting - startTimeExplicitWaiting) + " nanoseconds");
+//        long startTimeExplicitWaiting = System.nanoTime();
+//        result.waitFor(new Locator.WaitForOptions().setTimeout(1_000));
+//        long endTimeExplicitWaiting = System.nanoTime();
+//        System.out.println("Explicit waiting waitFor() took " + (endTimeExplicitWaiting - startTimeExplicitWaiting) + " nanoseconds");
 
-        long startTimeAutoWaitingAssertion = System.nanoTime();
-        PlaywrightAssertions.assertThat(result).isVisible(new LocatorAssertions.IsVisibleOptions().setTimeout(1_000));
-        long endTimeAutoWaitingAssertion = System.nanoTime();
-        System.out.println("Auto-waiting assertion assertThat().isVisible() took " + (endTimeAutoWaitingAssertion - startTimeAutoWaitingAssertion) + " nanoseconds");
+//        long startTimeAutoWaitingAssertion = System.nanoTime();
+//        PlaywrightAssertions.assertThat(result).isVisible(new LocatorAssertions.IsVisibleOptions().setTimeout(1_000));
+//        long endTimeAutoWaitingAssertion = System.nanoTime();
+//        System.out.println("Auto-waiting assertion assertThat().isVisible() took " + (endTimeAutoWaitingAssertion - startTimeAutoWaitingAssertion) + " nanoseconds");
+
+//        PlaywrightAssertions.assertThat(result).isVisible();
+        PlaywrightAssertions.assertThat(result).isVisible(new LocatorAssertions.IsVisibleOptions().setTimeout(10_000));
     }
 }

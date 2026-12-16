@@ -30,6 +30,7 @@ public abstract class BaseTest {
     public void setUpTest() {
         browserContext = browserManager.getBrowser().newContext();
         page = browserContext.newPage();
+        page.setDefaultTimeout(15_000);
     }
 
     @AfterMethod(alwaysRun = true)
