@@ -53,7 +53,6 @@ public class LoginPageTest extends BaseTest {
         passwordInput.fill(PASSWORD + "!");
         loginButton.click();
 
-
         assertThat(page).hasURL("https://the-internet.herokuapp.com/login");
         assertThat(notificationRegion).containsText("Your password is invalid!");
 
